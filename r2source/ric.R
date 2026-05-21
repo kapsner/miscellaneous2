@@ -39,6 +39,7 @@ list2 <- list(
   , "ISPA.DE" = list("name" = "iShares STOXX Global Select Dividend 100 UCITS ETF (DE)", "src" = "yahoo")
   , "INRG.MI" = list("name" = "iShares Global Clean Energy UCITS ETF USD (Dist)", "src" = "yahoo")
   , "H41J.SG" = list("name" = "HSBC MULTI FAC.WORLDW.EQUITY (Dist)", "src" = "yahoo")
+  , "18MG.SG" = list("name" = "AMUNDI MSCI CHINA UCITS ETF - E", "src" = "yahoo")
   , "IMR.F" = list("name" = "AC Immune", "src" = "yahoo")
   #, "BST.DE" = list("name" = "Bastei Lübbe AG", "src" = "yahoo")
   , "1F6.F" = list("name" = "Fermentalg SA", "src" = "yahoo")
