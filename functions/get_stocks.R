@@ -37,22 +37,26 @@ get_stocks <- function(index, csv_path) {
 get_dax_stocks <- function(csv_path) {
 
   #url <- "https://finance.yahoo.com/quote/^GDAXI/components/?guccounter=2" |>
-  # url <- "https://de.finance.yahoo.com/quote/^GDAXI/components/" |>
-  url <- "https://de.finance.yahoo.com/quote/%5EGDAXI/components/" |>
+  url <- "https://de.finance.yahoo.com/quote/^GDAXI/components/" |>
+  #url <- "https://de.finance.yahoo.com/quote/%5EGDAXI/components/" |>
     URLencode()
+  url <- "https://en.wikipedia.org/wiki/DAX"
 
   # https://stackoverflow.com/a/78338993
-  UA <- httr::user_agent("Mozilla/5.0 Firefox")
+  UA <- httr::user_agent(
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0")
 
 
-  webpage <- httr::GET(url, UA) |>
+  response <- httr::GET(url, UA, httr::accept("text/html"), httr::timeout(30))
+  webpage <- httr::content(response, as = "text", encoding = "UTF-8") |>
     rvest::read_html() |>
     rvest::html_table()
 
-  webpage <- data.table::as.data.table(webpage)
+  webpage <- data.table::as.data.table(webpage[[5]])[,1]
+  colnames(webpage) <- "ric"
 
   data.table::fwrite(
-    x = webpage,
+    x = webpage[order(ric)],
     file = file.path(csv_path, "ric_dax.csv")
   )
 }
